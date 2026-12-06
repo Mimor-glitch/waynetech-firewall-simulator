@@ -18,7 +18,7 @@ A lightweight, Batman-themed Intrusion Detection System (IDS) and network firewa
 Clone the repository and run the script from your terminal:
 
 ```bash
-git clone [https://github.com/Mimor-glitch/waynetech-firewall-simulator.git](https://github.com/TWOJ_NICK/waynetech-firewall-simulator.git)
+git clone [https://github.com/Mimor-glitch/waynetech-firewall-simulator.git](https://github.com/Mimor-glitch/waynetech-firewall-simulator.git)
 cd waynetech-firewall-simulator
 python waynetech_firewall.py
 ```
