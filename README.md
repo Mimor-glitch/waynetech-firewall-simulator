@@ -4,12 +4,20 @@ A lightweight, Batman-themed Intrusion Detection System (IDS) and network firewa
 
 ## Features
 - **Traffic Simulation:** Dynamically generates mock network packets containing randomized source IPv4 addresses, target ports, protocols (`TCP`, `UDP`, `ICMP`, `SSH`), and payload sizes.
-- **Rule-Based Packet Inspection:** Evaluates each packet independently against nested firewall policies to detect multiple simultaneous violations:
+- **Rule-Based Packet Inspection:** Each detection rule is a standalone function stored in a `RULES` dictionary, so new rules can be added without touching the inspection logic. Every packet is checked against all rules to detect multiple simultaneous violations:
   - **Blocked Ports:** Flags traffic hitting restricted ports (e.g., `3389`, `8080`).
   - **Oversized Payloads:** Detects packets exceeding the standard MTU safety threshold (`> 1500B`).
   - **Suspicious SSH Tunnels:** Identifies `SSH` protocol traffic routed through non-standard ports (`!= 22`).
-- **Threat Scoring & Incident Reporting:** Assigns weighted threat scores to malicious traffic, logs flagged source IPs, and automatically identifies the highest-risk attacker at the end of each scan wave.
-- **Interactive CLI Loop:** Supports continuous multi-wave scanning sessions directly from the terminal.
+- **Sensitivity Modes:** Choose `normal` mode (blocks packets scoring 40+ points) or `paranoid` mode (blocks anything with a non-zero threat score).
+- **Threat Scoring & Incident Reporting:** Assigns weighted threat scores to malicious traffic, accumulates scores for repeat offenders within a scan wave, and identifies the highest-risk attacker at the end of each wave.
+- **Session Statistics:** Tracks the total number of blocked packets across all scan waves and reports it on shutdown.
+- **Interactive CLI Loop:** Supports continuous multi-wave scanning sessions directly from the terminal, with input validation.
+
+## Concepts Practiced
+Built while following the *100 Days of Code: The Complete Python Pro Bootcamp* by Dr. Angela Yu:
+- **Day 9** — nested dictionaries and lists (`FIREWALL_POLICY`)
+- **Day 10** — functions with return values, multiple return values, early returns, docstrings, and functions stored in a dictionary (`RULES`)
+- **Day 12** — local vs. global scope, avoiding `global` by passing values through `return`, and `UPPER_CASE` constants
 
 ## Requirements
 - Python 3.x (uses only the built-in `random` module — zero external dependencies).
@@ -18,14 +26,14 @@ A lightweight, Batman-themed Intrusion Detection System (IDS) and network firewa
 Clone the repository and run the script from your terminal:
 
 ```bash
-git clone [https://github.com/Mimor-glitch/waynetech-firewall-simulator.git](https://github.com/Mimor-glitch/waynetech-firewall-simulator.git)
+git clone https://github.com/Mimor-glitch/waynetech-firewall-simulator.git
 cd waynetech-firewall-simulator
 python waynetech_firewall.py
 ```
 
-Enter the number of packets to inspect per wave and review the real-time console alerts and threat summary.
+Choose a sensitivity mode, enter the number of packets to inspect per wave, and review the real-time console alerts and threat summary.
 
 ## Future Improvements
 - Exporting blocked packet logs to `JSON` / `CSV` files.
 - Adding custom rule configuration via external `JSON` policy files.
-- Expanding detection logic to track repeated attacks from the same IP across multiple waves.
+- Tracking repeated attacks from the same IP across multiple waves.
