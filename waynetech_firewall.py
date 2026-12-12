@@ -1,4 +1,11 @@
+import os
 import random
+
+
+
+# Hides pygame's welcome message in the console — must be set BEFORE importing pygame
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
 
 
 BATCOMPUTER_LOGO = r"""
@@ -19,6 +26,9 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 # ---------------------------------------------------------------------
 #  CONSTANTS (Day 12) — UPPER_CASE names, never changed while running
 # ---------------------------------------------------------------------
+
+# The welcome recording sits in the same folder as this script
+WELCOME_SOUND_FILE = os.path.join(os.path.dirname(__file__), "welcome.wav")
 
 PROTOCOLS = ["TCP", "UDP", "ICMP", "SSH"]
 TARGET_PORTS = [22, 80, 443, 3389, 8080]
@@ -48,6 +58,16 @@ FIREWALL_POLICY = {
 # ---------------------------------------------------------------------
 #  1. HELPER FUNCTIONS — each does one thing and RETURNS the result
 # ---------------------------------------------------------------------
+
+def play_welcome():
+    """Plays the welcome recording if the file exists. Doesn't wait for it to finish."""
+    if not os.path.exists(WELCOME_SOUND_FILE):
+        print("[BATCOMPUTER]: welcome.wav not found — starting silently.")
+        return
+    pygame.mixer.init()
+    pygame.mixer.music.load(WELCOME_SOUND_FILE)
+    pygame.mixer.music.play()
+
 
 def generate_packet():
     """Creates one random network packet and returns it as a dictionary."""
@@ -178,9 +198,10 @@ def run_scan_wave(block_threshold):
 
 def main():
     """Starts the Batcomputer and keeps scanning until the user stops."""
+    play_welcome()
     print(BATCOMPUTER_LOGO)
     block_threshold = choose_mode()
-    total_blocked = 0                       # session counter — LOCAL, no 'global' needed
+    total_blocked = 0                       # session counter — local, passed back via return
     scanning = True
 
     while scanning:
