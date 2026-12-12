@@ -11,6 +11,7 @@ A lightweight, Batman-themed Intrusion Detection System (IDS) and network firewa
 - **Sensitivity Modes:** Choose `normal` mode (blocks packets scoring 40+ points) or `paranoid` mode (blocks anything with a non-zero threat score).
 - **Threat Scoring & Incident Reporting:** Assigns weighted threat scores to malicious traffic, accumulates scores for repeat offenders within a scan wave, and identifies the highest-risk attacker at the end of each wave.
 - **Session Statistics:** Tracks the total number of blocked packets across all scan waves and reports it on shutdown.
+- **Voice Greeting:** Plays a recorded "Welcome, Mr. Wayne." on startup (`welcome.wav`); runs silently if the file is missing.
 - **Interactive CLI Loop:** Supports continuous multi-wave scanning sessions directly from the terminal, with input validation.
 
 ## Concepts Practiced
@@ -20,10 +21,15 @@ Built while following the *100 Days of Code: The Complete Python Pro Bootcamp* b
 - **Day 12** — local vs. global scope, avoiding `global` by passing values through `return`, and `UPPER_CASE` constants
 
 ## Requirements
-- Python 3.x (uses only the built-in `random` module — zero external dependencies).
+- Python 3.x
+- [`pygame`](https://pypi.org/project/pygame/) (or `pygame-ce`) for the voice greeting:
+
+```bash
+pip install pygame
+```
 
 ## Usage
-Clone the repository and run the script from your terminal:
+Clone the repository, install the requirements and run the script from your terminal:
 
 ```bash
 git clone https://github.com/Mimor-glitch/waynetech-firewall-simulator.git
